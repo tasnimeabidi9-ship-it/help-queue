@@ -115,3 +115,34 @@ missing. The steps that are easy to forget (and that make a clone fail) are `cp 
 + `php artisan key:generate` (without them: "No application encryption key has been specified")
 and creating/migrating the database (the `.sqlite` file is ignored by Git), which is why they are
 in the README.
+
+## Bonus
+
+- **Field name in messages.** `validate()` receives a third argument (custom attribute names):
+  `$request->validate([...], [], ['topic_id' => 'topic']);`. The messages are now
+  "The topic field is required." and "The selected topic is invalid." instead of "topic id".
+- **Tickets per topic.** `index()` sends `Topic::withCount('tickets')->orderBy('name')->get()`.
+  `withCount` adds a `tickets_count` attribute computed by a sub-query (no extra query per topic).
+  Above the queue, each topic badge links to its page with its count, e.g. **Git (3)**.
+
+## Final questions
+
+**1. What does `Ticket::waiting()` do, and why is a scope better than repeating the `where`?**
+It calls the local scope `scopeWaiting()`, which adds `where('status', 'waiting')->orderBy('id')`
+to the query; it returns a query builder, so it can be chained (`Ticket::with('topic')->waiting()
+->get()`, `->where('id', '<', …)->count()`). A scope gives a *name* to a business rule ("the
+waiting queue") and keeps it in one place, in the model. It is used in `index()`, `show()` and
+`/queue.json`: if the rule changes (another order, a new status…) we change one method instead of
+hunting for every copy of the `where`, and the code reads like the domain.
+
+**2. Which table holds the `topic_id` column, and why on that side?** The **`tickets`** table.
+The relationship is *one topic has many tickets / one ticket belongs to one topic*. Each ticket
+has exactly one topic, so one column in `tickets` is enough to store it. Putting it on the
+`topics` side would require storing a list of ticket ids in one cell, which a relational database
+cannot do properly. The foreign key always goes on the "many" side (`belongsTo`), and
+`constrained()` makes the database check that the id really exists in `topics`.
+
+**3. Who, besides a browser, could use `/queue.json`?** Any program that speaks HTTP and reads
+JSON: a mobile application, a JavaScript front-end (Vue/React) refreshing the queue without
+reloading the page, a screen in the lab showing who is next, a Discord/Slack/Telegram bot, a
+script that computes statistics (average waiting time per topic), or tools like curl and Postman.
