@@ -42,3 +42,32 @@ In the HTML source the title is `<h1>Hello &lt;marquee&gt;Bob!</h1>`.
 `<`, `>`, `&`, `"` into HTML entities. This protects the page against **XSS** (cross-site
 scripting): a user cannot inject HTML or `<script>` tags through the data shown on the page.
 (`{!! !!}` would print the raw HTML, and must only be used with trusted content.)
+
+## Exercise 7
+
+Output of `php artisan db:table tickets`:
+
+```
+
+ main.tickets .. 
+ Columns .. 7 
+
+ Column .. Type 
+ id integer, autoincrement .. integer 
+ name varchar .. varchar 
+ topic varchar .. varchar 
+ description text, nullable .. text 
+ status varchar .. 'waiting' varchar 
+ created_at datetime, nullable .. datetime 
+ updated_at datetime, nullable .. datetime 
+
+ Index .. 
+ primary id .. primary 
+```
+
+**Question 5.** The table has **7 columns**: `id`, `name`, `topic`, `description`, `status`,
+`created_at`, `updated_at`.
+I did not write `created_at` and `updated_at` myself: they are created by the line
+`$table->timestamps();`. (Strictly, `id` is not written by hand either: `$table->id();` creates an
+auto-increment primary key column named `id`.) Eloquent fills the two timestamps automatically
+when a row is created or updated.
