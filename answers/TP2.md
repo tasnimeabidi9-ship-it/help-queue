@@ -21,3 +21,13 @@ Nobody wrote a query in `show()`: it is **route model binding**. Because the rou
 model, Laravel's router (the `SubstituteBindings` middleware) looks the ticket up itself, like
 `Ticket::where('id', 999)->firstOrFail()`. No ticket has id 999, so a `ModelNotFoundException`
 is thrown and turned into a 404 page before `show()` is even called.
+
+## Exercise 3
+
+**Question 3.** `/tickets/create` answers **404 Not Found**.
+Routes are checked from top to bottom and the first one that matches wins. The `create` route was
+declared *after* `/tickets/{ticket}`, and `{ticket}` matches any single segment – including the
+word `create`. So Laravel called `show()` with `{ticket} = "create"`, route model binding searched
+for a ticket whose id is `"create"`, found none, and answered 404. The `create` route was never
+reached. After moving it above `{ticket}`, the page is found (and then complains that
+`tickets.store` is not defined yet, as expected).
