@@ -31,3 +31,16 @@ word `create`. So Laravel called `show()` with `{ticket} = "create"`, route mode
 for a ticket whose id is `"create"`, found none, and answered 404. The `create` route was never
 reached. After moving it above `{ticket}`, the page is found (and then complains that
 `tickets.store` is not defined yet, as expected).
+
+## Exercise 4
+
+After submitting the form I am redirected to `/tickets`, the green message
+"You are in the queue!" appears once (it is a *flash* message stored in the session for one
+request only) and my ticket is the last one in the list.
+
+**Question 4.** Without `@csrf` the submission answers **419 Page Expired**.
+`@csrf` adds a hidden field `_token` containing a secret token tied to my session. Laravel's
+`VerifyCsrfToken` middleware refuses every POST/PUT/PATCH/DELETE request whose token is missing or
+wrong. It protects against **CSRF (Cross-Site Request Forgery)**: another website cannot make my
+browser submit a form to our application (using my cookies/session) because it cannot know my
+token.
