@@ -68,3 +68,36 @@ the value is refused. ("topic id" comes from the field name `topic_id` – see t
 shows "Topic: Blade 3 tickets". The topic has **3** ticket(s). The seeder gives each of the 8 tickets a random topic, so
 this number changes after every `migrate:fresh --seed`. The list is `$topic->tickets()` – the `hasMany` relationship, i.e.
 `SELECT * FROM tickets WHERE topic_id = ? ORDER BY id`.
+
+## Exercise 7
+
+`/` now redirects to `/tickets`.
+
+**Question 7.** `/queue.json` contains **9 items** – the tickets whose status is `waiting`
+(the 8 seeded tickets plus the one I created in exercise 5), ordered by id. Laravel turns the
+Eloquent collection returned by the route into JSON automatically (`Content-Type:
+application/json`). One item looks like this:
+
+```json
+{
+    "id": 1,
+    "name": "Shanelle",
+    "description": "Nihil corrupti quis officia voluptates.",
+    "status": "waiting",
+    "created_at": "2026-11-27T21:46:41.000000Z",
+    "updated_at": "2026-11-27T21:46:41.000000Z",
+    "topic_id": 3,
+    "topic": {
+        "id": 3,
+        "name": "Blade",
+        "created_at": "2026-11-27T21:46:41.000000Z",
+        "updated_at": "2026-11-27T21:46:41.000000Z"
+    }
+}
+```
+
+The `topic` object of each item contains the fields **id, name, created_at, updated_at** – all the columns of the
+`topics` table, loaded by `with('topic')`.
+A program other than a browser that could use this data: a **mobile app** showing the queue, a
+**display screen / dashboard** in the classroom refreshing every few seconds, a **Discord or Slack
+bot** announcing who is next, or simply `curl`, Postman, or a Python/JavaScript script.
