@@ -89,3 +89,36 @@ After adding `$fillable` and restarting tinker, the three tickets are created an
 The controller sorts the tickets with `orderBy('created_at')` (oldest first), and my ticket was
 created after Lina, Omar and Sara. The number itself is not stored in the database: it is
 `$loop->iteration`, the position of the ticket in the `@forelse` loop (1, 2, 3, 4…).
+
+## Bonus
+
+- Route `GET /tickets/{ticket}` → `TicketController@show(Ticket $ticket)` → view `tickets/show.blade.php`
+  (name, topic, description, and `created_at->diffForHumans()`, e.g. "Asked 2 minutes ago").
+- Each name in the list is now a link to `/tickets/{id}`.
+- `/tickets/999` answers **404 Not Found**: because the parameter is type-hinted `Ticket $ticket`,
+  Laravel (route model binding) runs `Ticket::findOrFail(999)` itself; no row has id 999, so a
+  `ModelNotFoundException` is thrown and turned into a 404.
+
+## Final questions
+
+**1. Path of a request to `/tickets`.**
+`public/index.php` (front controller, boots Laravel via `bootstrap/app.php`) → `routes/web.php`
+(the router finds `Route::get('/tickets', …)`) → `app/Http/Controllers/TicketController.php`
+(`index()`) → `app/Models/Ticket.php` (Eloquent query `Ticket::orderBy('created_at')->get()`) →
+`database/database.sqlite` (table `tickets`) → back to the controller, which returns
+`view('tickets.index', …)` → `resources/views/tickets/index.blade.php`, which `@extends`
+`resources/views/layouts/app.blade.php` → the HTML is sent back to the browser.
+
+**2. What is a migration for?** A migration is a PHP file that describes a change to the
+database structure (create a table, add a column…), with `up()` to apply it and `down()` to undo
+it. It is better than a table created by hand because the structure is written in code and saved
+in Git: every developer (and the production server) gets exactly the same tables with one command
+(`php artisan migrate`), changes are applied in order and can be rolled back, and nothing depends
+on someone remembering which clicks they did in a database tool.
+
+**3. Why did `Ticket::create(...)` fail before `$fillable`?** `create()` uses *mass assignment*
+(it fills the model from an array). To protect against users sending extra fields (for example
+`status` or `is_admin` in a form), Eloquent refuses mass assignment unless the model lists the
+allowed attributes in `$fillable`. Without that list, Laravel threw a `MassAssignmentException`
+("Add [name] to fillable property…"). Once `name`, `topic` and `description` were listed, it
+worked.
