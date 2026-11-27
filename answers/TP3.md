@@ -61,3 +61,10 @@ The badges show the topic names again and the form offers the 5 topics from the 
 **"The selected topic id is invalid."** It is produced by the rule **`exists:topics,id`**: Laravel
 runs a query on the `topics` table to check that a row with `id = 99` exists; there is none, so
 the value is refused. ("topic id" comes from the field name `topic_id` – see the bonus.)
+
+## Exercise 6
+
+**Question 6.** I clicked the badge of the first ticket in the queue: the page `/topics/3`
+shows "Topic: Blade 3 tickets". The topic has **3** ticket(s). The seeder gives each of the 8 tickets a random topic, so
+this number changes after every `migrate:fresh --seed`. The list is `$topic->tickets()` – the `hasMany` relationship, i.e.
+`SELECT * FROM tickets WHERE topic_id = ? ORDER BY id`.
