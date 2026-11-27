@@ -82,3 +82,10 @@ Illuminate\Database\Eloquent\MassAssignmentException Add [name] to fillable prop
 
 After adding `$fillable` and restarting tinker, the three tickets are created and
 `Ticket::count()` answers `3`.
+
+## Exercise 9
+
+**Question 7.** My ticket (Tasnime) has number **4**, it is the last one in the list.
+The controller sorts the tickets with `orderBy('created_at')` (oldest first), and my ticket was
+created after Lina, Omar and Sara. The number itself is not stored in the database: it is
+`$loop->iteration`, the position of the ticket in the `@forelse` loop (1, 2, 3, 4…).
