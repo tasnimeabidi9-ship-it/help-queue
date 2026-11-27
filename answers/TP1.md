@@ -32,3 +32,13 @@ router throws a `NotFoundHttpException`, which is rendered as a 404 page.
 **Question 3.** `/hello/a/b` answers **404**. The parameter `{name}` matches exactly one URL
 segment: it accepts any characters except `/`. `/hello/a/b` has two segments after `hello`,
 so it matches neither `/hello` nor `/hello/{name}`, and no other route exists for it.
+
+## Exercise 5
+
+**Question 4.** For `/hello/<marquee>Bob` the page literally shows the text
+**Hello &lt;marquee&gt;Bob!** – the tag is displayed, it is not interpreted (no scrolling text).
+In the HTML source the title is `<h1>Hello &lt;marquee&gt;Bob!</h1>`.
+`{{ }}` does not just print a value: it passes it through `htmlspecialchars()`, which turns
+`<`, `>`, `&`, `"` into HTML entities. This protects the page against **XSS** (cross-site
+scripting): a user cannot inject HTML or `<script>` tags through the data shown on the page.
+(`{!! !!}` would print the raw HTML, and must only be used with trusted content.)
