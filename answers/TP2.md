@@ -64,3 +64,18 @@ script). The `<select>` only limits what an honest user sees; it guarantees noth
 server can be trusted, so the rule `Rule::in(Ticket::TOPICS)` checks the value on the server and
 refuses `Cooking`. Client-side checks are only for comfort; server-side validation is for
 security and data integrity.
+
+## Exercise 6
+
+**Question 7.** The delete form contains two hidden fields:
+
+```html
+<input type="hidden" name="_token" value="…(random token)…" autocomplete="off">
+<input type="hidden" name="_method" value="DELETE">
+```
+
+- `_token` (from `@csrf`): the CSRF token of my session, checked by Laravel to make sure the
+  request really comes from a page of our site (protection against CSRF).
+- `_method` = `DELETE` (from `@method('DELETE')`): HTML forms can only send GET or POST, so the
+  form is sent as POST and Laravel reads `_method` to treat it as a **DELETE** request
+  (*method spoofing*). That is how it matches `Route::delete('/tickets/{ticket}', …)`.
