@@ -27,3 +27,11 @@ The scope produces `SELECT * FROM tickets WHERE status = ? ORDER BY id ASC`: the
 bound parameter that receives the value `'waiting'` when the query runs (prepared statement,
 which also protects against SQL injection). `scopeWaiting` is called as `Ticket::waiting()`:
 Laravel removes the `scope` prefix and passes the query builder as `$query`.
+
+## Exercise 3
+
+**Question 3.** My ticket page says **6 people ahead of you.**
+Check: the *Waiting* section of the queue shows **Waiting (7)**, and my ticket is the last
+one, number 7 – so there are 7 − 1 = 6 tickets before mine. The number counts the
+tickets that are still `waiting` and have a smaller id than mine; tickets being helped or done
+are not counted.
