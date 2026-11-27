@@ -79,3 +79,41 @@ security and data integrity.
 - `_method` = `DELETE` (from `@method('DELETE')`): HTML forms can only send GET or POST, so the
   form is sent as POST and Laravel reads `_method` to treat it as a **DELETE** request
   (*method spoofing*). That is how it matches `Route::delete('/tickets/{ticket}', …)`.
+
+## Exercise 7
+
+`php artisan route:list --path=tickets` **before** (five separate routes):
+
+```
+
+ GET|HEAD tickets .. tickets.index › TicketController@index
+ POST tickets .. tickets.store › TicketController@store
+ GET|HEAD tickets/create .. tickets.create › TicketController@create
+ GET|HEAD tickets/{ticket} .. tickets.show › TicketController@show
+ DELETE tickets/{ticket} .. tickets.destroy › TicketController@destroy
+
+ Showing [5] routes
+```
+
+**After** `Route::resource('tickets', TicketController::class)->only([...])`:
+
+```
+
+ GET|HEAD tickets .. tickets.index › TicketController@index
+ POST tickets .. tickets.store › TicketController@store
+ GET|HEAD tickets/create .. tickets.create › TicketController@create
+ GET|HEAD tickets/{ticket} .. tickets.show › TicketController@show
+ DELETE tickets/{ticket} .. tickets.destroy › TicketController@destroy
+
+ Showing [5] routes
+```
+
+**Question 8.** The result is the same: the same 5 routes, with the same HTTP methods, URLs, names
+(`tickets.index`, `tickets.create`, `tickets.store`, `tickets.show`, `tickets.destroy`) and
+controller methods. Only the way they are written changed: one line instead of five. (`create`
+is automatically placed before `{ticket}`, so the order problem of exercise 3 cannot happen.)
+`Route::resource` works without any other change because our controller already follows
+Laravel's **resource conventions**: the methods are named `index`, `create`, `store`, `show`,
+`destroy`, the URLs are `/tickets` and `/tickets/{ticket}`, and the route names are
+`tickets.<method>`. The parameter is called `{ticket}` (singular of `tickets`), which still matches
+the `Ticket $ticket` argument, so route model binding keeps working.
