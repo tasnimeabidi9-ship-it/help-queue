@@ -24,3 +24,11 @@
 **Question 2.** `/helo` answers **404 Not Found**. Laravel compares the URL with every route
 declared in `routes/web.php`; no route matches `/helo` (only `/` and `/hello` exist), so the
 router throws a `NotFoundHttpException`, which is rendered as a 404 page.
+
+## Exercise 4
+
+`/hello/Tasnime` shows **Hello Tasnime!**
+
+**Question 3.** `/hello/a/b` answers **404**. The parameter `{name}` matches exactly one URL
+segment: it accepts any characters except `/`. `/hello/a/b` has two segments after `hello`,
+so it matches neither `/hello` nor `/hello/{name}`, and no other route exists for it.
