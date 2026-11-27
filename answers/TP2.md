@@ -44,3 +44,23 @@ request only) and my ticket is the last one in the list.
 wrong. It protects against **CSRF (Cross-Site Request Forgery)**: another website cannot make my
 browser submit a form to our application (using my cookies/session) because it cannot know my
 token.
+
+## Exercise 5
+
+| Try | Messages shown |
+|-----|----------------|
+| 1. empty form | "The name field is required." and "The topic field is required." (description is `nullable`, so no message) |
+| 2. name filled, no topic | "The topic field is required." |
+| 3. option changed to `Cooking` | "The selected topic is invalid." |
+
+**Question 5.** The name I had typed ("Tasnime") is still in the field. When validation fails,
+Laravel redirects back to the form and *flashes* the old input to the session. In the view,
+`value="{{ old('name') }}"` puts it back in the input (and `@selected(old('topic') === $topic)` /
+`{{ old('description') }}` do the same for the other fields).
+
+**Question 6.** Everything in the browser is under the user's control: the HTML can be edited
+with the developer tools, and a request can be sent without any form at all (curl, Postman, a
+script). The `<select>` only limits what an honest user sees; it guarantees nothing. Only the
+server can be trusted, so the rule `Rule::in(Ticket::TOPICS)` checks the value on the server and
+refuses `Cooking`. Client-side checks are only for comfort; server-side validation is for
+security and data integrity.
