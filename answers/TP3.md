@@ -35,3 +35,19 @@ Check: the *Waiting* section of the queue shows **Waiting (7)**, and my ticket i
 one, number 7 – so there are 7 − 1 = 6 tickets before mine. The number counts the
 tickets that are still `waiting` and have a smaller id than mine; tickets being helped or done
 are not counted.
+
+## Exercise 4
+
+After `php artisan migrate:fresh --seed`, `Ticket::first()->topic->name` prints `Blade`.
+
+**Question 4.** The badges now contain **JSON**, for example:
+
+```html
+<span class="topic">{&quot;id&quot;:3,&quot;name&quot;:&quot;Blade&quot;,&quot;created_at&quot;:&quot;2026-11-27T21:46:41.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-27T21:46:41.000000Z&quot;}</span>
+```
+
+The `topic` column was dropped and replaced by `topic_id`. In the view, `$ticket->topic` no longer
+reads a text column: Eloquent sees there is no attribute `topic` and calls the relationship
+method `topic()`, so it returns the whole related **Topic model**. When `{{ }}` echoes an object,
+the model is converted to a string with `toJson()`, so the badge shows all its fields
+(`id`, `name`, `created_at`, `updated_at`) as escaped JSON. We need `$ticket->topic->name`.
