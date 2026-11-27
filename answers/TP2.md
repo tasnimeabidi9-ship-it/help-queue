@@ -117,3 +117,30 @@ Laravel's **resource conventions**: the methods are named `index`, `create`, `st
 `destroy`, the URLs are `/tickets` and `/tickets/{ticket}`, and the route names are
 `tickets.<method>`. The parameter is called `{ticket}` (singular of `tickets`), which still matches
 the `Ticket $ticket` argument, so route model binding keeps working.
+
+## Bonus
+
+`/tickets?topic=Git` now shows only the Git tickets. In `index(Request $request)`,
+`$request->query('topic')` reads the value; if it is one of `Ticket::TOPICS` the query gets
+`->where('topic', $topic)` (with `when()`, so `/tickets` without a filter still shows everything,
+and an unknown topic is ignored). Above the list there is one link per topic
+(`route('tickets.index', ['topic' => $topic])` → `/tickets?topic=Git`) and an "All" link.
+
+## Final questions
+
+**1. Why did `/tickets/create` answer 404 before its route was moved?** Laravel tests routes from
+top to bottom. `/tickets/{ticket}` was first and its parameter matches any segment, so `create`
+was taken as a ticket id. Route model binding looked for the ticket `create`, found nothing and
+answered 404. A fixed URL like `/tickets/create` must be declared before a route with a parameter
+at the same position (`Route::resource` does this automatically).
+
+**2. What does `@csrf` protect against, and which error do you get without it?** It protects
+against Cross-Site Request Forgery: a malicious site making the user's browser send a request
+(POST, DELETE…) to our application with the user's session. `@csrf` adds a hidden `_token` field
+that the attacker cannot know; without it Laravel refuses the request with **419 Page Expired**.
+
+**3. Why must validation run on the server?** Because the browser is not under our control: the
+user can modify the HTML (as with `Cooking`), disable JavaScript, or send the request directly
+with curl/Postman. Whatever the form allows, the server receives arbitrary data, so only
+server-side validation (`$request->validate(...)`) can guarantee that what goes into the database
+is correct and safe.
