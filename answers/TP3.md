@@ -101,3 +101,17 @@ The `topic` object of each item contains the fields **id, name, created_at, upda
 A program other than a browser that could use this data: a **mobile app** showing the queue, a
 **display screen / dashboard** in the classroom refreshing every few seconds, a **Discord or Slack
 bot** announcing who is next, or simply `curl`, Postman, or a Python/JavaScript script.
+
+## Exercise 8
+
+`README.md` now contains the installation steps, in the required order (`git clone`,
+`cd`, `composer install`, `npm install`, `cp .env.example .env`, `php artisan key:generate`,
+`php artisan migrate --seed`, `composer run dev`), plus a note that `migrate` offers to create the
+SQLite file (answer yes) and the Windows equivalent of `cp`.
+
+**Question 8.** I cloned the project into a new folder and followed the README step by step: the
+project started, `/` redirected to the queue and the 8 seeded tickets were there. Nothing was
+missing. The steps that are easy to forget (and that make a clone fail) are `cp .env.example .env`
++ `php artisan key:generate` (without them: "No application encryption key has been specified")
+and creating/migrating the database (the `.sqlite` file is ignored by Git), which is why they are
+in the README.
