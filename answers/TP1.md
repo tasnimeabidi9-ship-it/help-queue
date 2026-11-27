@@ -71,3 +71,14 @@ I did not write `created_at` and `updated_at` myself: they are created by the li
 `$table->timestamps();`. (Strictly, `id` is not written by hand either: `$table->id();` creates an
 auto-increment primary key column named `id`.) Eloquent fills the two timestamps automatically
 when a row is created or updated.
+
+## Exercise 8
+
+**Question 6.** First line of the error:
+
+```
+Illuminate\Database\Eloquent\MassAssignmentException Add [name] to fillable property to allow mass assignment on [App\Models\Ticket].
+```
+
+After adding `$fillable` and restarting tinker, the three tickets are created and
+`Ticket::count()` answers `3`.
