@@ -51,3 +51,13 @@ reads a text column: Eloquent sees there is no attribute `topic` and calls the r
 method `topic()`, so it returns the whole related **Topic model**. When `{{ }}` echoes an object,
 the model is converted to a string with `toJson()`, so the badge shows all its fields
 (`id`, `name`, `created_at`, `updated_at`) as escaped JSON. We need `$ticket->topic->name`.
+
+## Exercise 5
+
+The badges show the topic names again and the form offers the 5 topics from the database
+(Blade, Database, Git, Laravel, Setup – sorted by name).
+
+**Question 5.** With an option changed to `99`, the form comes back with
+**"The selected topic id is invalid."** It is produced by the rule **`exists:topics,id`**: Laravel
+runs a query on the `topics` table to check that a row with `id = 99` exists; there is none, so
+the value is refused. ("topic id" comes from the field name `topic_id` – see the bonus.)
